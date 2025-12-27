@@ -1,7 +1,15 @@
 import random
+import csv
 
 def hangman():
-    word = random.choice(["tiger", "superman", "thor", "doraemon", "avenger", "water", "stream"])
+    word_list=[]
+    with open('words.csv','r',encoding='utf-8',newline='') as csvfile:
+        reader = csv.reader(csvfile)
+        for row in reader:
+            word_list.append(row[0])
+    word = random.choice(word_list)
+    print(word_list)
+    print(word)
     validletter = 'abcdefghijklmnopqrstuvwxyz'
     turns = 10
     guessmade = ''
